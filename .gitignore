@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+.parcel-cache/
+*.log
+*.local
+default_feed_settings.json
+*secret*
+*.pem
+*.key

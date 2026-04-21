@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="College Hoops Edge is a static college basketball bet and parlay picker built for portfolio review.">
+  <title>College Hoops Edge</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-card hero-copy">
+        <span class="eyebrow">Portfolio Demo</span>
+        <h1>College basketball picks, parlays, and value signals in one clean board.</h1>
+        <p>
+          College Hoops Edge ranks a slate by model probability, expected value, and payout profile, then turns the
+          best straight bets into cross-game parlay ideas. This public version runs fully in the browser with sample or
+          pasted JSON data, so it is safe to publish on GitHub Pages.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-chip">
+            <strong>Mode</strong>
+            <span>Static demo</span>
+          </div>
+          <div class="meta-chip">
+            <strong>Loaded slate</strong>
+            <span data-slate-badge>College sample board</span>
+          </div>
+          <div class="meta-chip">
+            <strong>Stack</strong>
+            <span>HTML, CSS, JavaScript</span>
+          </div>
+          <div class="meta-chip">
+            <strong>Safety</strong>
+            <span>No API keys required</span>
+          </div>
+        </div>
+      </article>
+
+      <aside class="hero-card hero-side">
+        <h2>What this showcases</h2>
+        <ul>
+          <li><strong>Probability model:</strong> blends projected margin, volatility, recent form, and market price.</li>
+          <li><strong>EV ranking:</strong> compares modeled hit rate against sportsbook implied probability.</li>
+          <li><strong>Parlay builder:</strong> favors cross-game combinations to avoid unmodeled same-game correlation.</li>
+          <li><strong>Assistant layer:</strong> answers parlay and payout questions directly from the ranked board.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="mode-banner" data-mode-banner>
+      <strong>Resume-safe demo</strong>
+      <span>This public build uses sample/custom JSON only. Backend OpenAI and live odds integrations are intentionally excluded from the deployed app.</span>
+    </section>
+
+    <section class="grid">
+      <div class="left-column">
+        <article class="control-card">
+          <div class="card-header">
+            <div>
+              <h2>Board Controls</h2>
+              <p data-slate-note>Adjust the risk profile, filters, and stake size to see how the board changes.</p>
+            </div>
+          </div>
+
+          <div class="control-grid">
+            <label>
+              Ranking profile
+              <select id="profile-select"></select>
+            </label>
+
+            <label>
+              Sort by
+              <select id="sort-select">
+                <option value="score">Best overall score</option>
+                <option value="expectedValue">Highest EV</option>
+                <option value="probability">Highest hit probability</option>
+                <option value="payout">Highest payout</option>
+              </select>
+            </label>
+
+            <label>
+              Straight bet view
+              <select id="market-view-select">
+                <option value="all">All markets</option>
+                <option value="filtered">Only bets that clear filters</option>
+              </select>
+            </label>
+
+            <label>
+              League filter
+              <select id="league-filter-select">
+                <option value="all">All leagues</option>
+              </select>
+            </label>
+
+            <label>
+              Game filter
+              <select id="game-filter-select">
+                <option value="all">All games</option>
+              </select>
+            </label>
+
+            <label>
+              Team filter
+              <select id="team-filter-select">
+                <option value="all">All teams</option>
+              </select>
+            </label>
+
+            <label class="wide-control">
+              Search team, game, or market
+              <input id="market-search-input" type="search" placeholder="Duke, Houston, Tennessee spread">
+            </label>
+
+            <label>
+              Minimum hit probability
+              <div class="range-header">
+                <span>Filter floor</span>
+                <strong data-min-probability>50%</strong>
+              </div>
+              <input id="min-probability" type="range" min="35" max="75" step="1">
+            </label>
+
+            <label>
+              Minimum EV per $100
+              <div class="range-header">
+                <span>Filter floor</span>
+                <strong data-min-ev>0</strong>
+              </div>
+              <input id="min-ev" type="range" min="-10" max="50" step="1">
+            </label>
+
+            <label>
+              Stake size
+              <input id="stake-input" type="number" min="1" step="1">
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-button" type="button" data-load-sample>Reload sample board</button>
+            <a class="secondary-link" href="https://github.com/jaygit18/college-hoops-edge" target="_blank" rel="noreferrer">View source</a>
+          </div>
+          <p class="feed-note">No backend server is required for this published demo.</p>
+        </article>
+
+        <article class="memo-card">
+          <div class="card-header">
+            <div>
+              <h2>Desk Memo</h2>
+              <p>Quick read on the current filtered board.</p>
+            </div>
+          </div>
+          <p class="memo-copy" data-desk-memo></p>
+        </article>
+
+        <article class="memo-card assistant-card">
+          <div class="card-header">
+            <div>
+              <h2>Board Assistant</h2>
+              <p>Ask for custom parlays, target odds, payout ranges, or the safest straight bet using only the board data.</p>
+            </div>
+          </div>
+          <div class="assistant-suggestions">
+            <button class="ghost-button" type="button" data-assistant-suggestion="Build me a 2-leg college basketball parlay around +400 that still has a strong hit rate.">2-leg around +400</button>
+            <button class="ghost-button" type="button" data-assistant-suggestion="What straight bet returns about $25 on a $10 stake and still looks likely to hit?">Straight near $25</button>
+            <button class="ghost-button" type="button" data-assistant-suggestion="Give me the safest parlay on the current board and show the exact legs to place.">Safest parlay</button>
+            <button class="ghost-button" type="button" data-assistant-suggestion="Show me the best Duke bet.">Best Duke bet</button>
+          </div>
+          <div class="assistant-thread" data-assistant-thread></div>
+          <label for="assistant-input">Ask the assistant</label>
+          <textarea id="assistant-input" placeholder="Example: build me a 3-leg parlay near +600, or show me what pays $40 on a $10 stake."></textarea>
+          <div class="memo-actions">
+            <button class="primary-button" type="button" data-ask-assistant>Ask assistant</button>
+            <button class="secondary-button" type="button" data-clear-assistant>Clear chat</button>
+          </div>
+        </article>
+
+        <article class="ingest-card">
+          <div class="card-header">
+            <div>
+              <h2>Bring Your Own Slate</h2>
+              <p>Paste market JSON and the board will re-rank it in the browser.</p>
+            </div>
+          </div>
+          <label for="json-input">Custom slate JSON</label>
+          <textarea id="json-input" placeholder='{"slateName":"Tonight","markets":[...]}'></textarea>
+          <div class="ingest-actions">
+            <button class="primary-button" type="button" data-analyze-json>Analyze pasted JSON</button>
+            <button class="ghost-button" type="button" data-load-template>Load schema template</button>
+          </div>
+          <div class="status-row">
+            <span class="status-note">Supports moneyline, spread, totals, team totals, player props, and binary longshots.</span>
+            <strong data-status data-mode="neutral">Sample college board loaded.</strong>
+          </div>
+        </article>
+      </div>
+
+      <div class="right-column">
+        <section class="summary-grid" data-summary-cards></section>
+        <section class="result-section">
+          <div class="section-header">
+            <div>
+              <h2>Straight Bets</h2>
+              <p data-bet-section-note>Best single bets balancing hit rate, edge, and payout.</p>
+            </div>
+          </div>
+          <section class="bet-grid" data-bet-grid></section>
+        </section>
+        <section class="result-section">
+          <div class="section-header">
+            <div>
+              <h2>Best Parlays</h2>
+              <p>Grouped into safer, balanced, and higher-payout cross-game combinations.</p>
+            </div>
+          </div>
+          <section class="bet-grid" data-parlay-grid></section>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

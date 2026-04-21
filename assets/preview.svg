@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="College Hoops Edge preview">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#061018"/>
+      <stop offset="0.48" stop-color="#07131c"/>
+      <stop offset="1" stop-color="#03080d"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.14" cy="0.1" r="0.45">
+      <stop offset="0" stop-color="#7be0d1" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#7be0d1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.82" cy="0.18" r="0.38">
+      <stop offset="0" stop-color="#efc06a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#efc06a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glowA)"/>
+  <rect width="1280" height="720" fill="url(#glowB)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.05">
+    <path d="M0 92h1280M0 184h1280M0 276h1280M0 368h1280M0 460h1280M0 552h1280M0 644h1280"/>
+    <path d="M92 0v720M184 0v720M276 0v720M368 0v720M460 0v720M552 0v720M644 0v720M736 0v720M828 0v720M920 0v720M1012 0v720M1104 0v720M1196 0v720"/>
+  </g>
+  <rect x="70" y="58" width="690" height="255" rx="28" fill="#07131c" fill-opacity="0.78" stroke="#94c6c4" stroke-opacity="0.2"/>
+  <text x="106" y="110" fill="#7be0d1" font-family="Avenir Next, Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="4">PORTFOLIO DEMO</text>
+  <text x="106" y="170" fill="#eef3ec" font-family="Georgia, serif" font-size="52" font-weight="700">College Hoops Edge</text>
+  <text x="106" y="218" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="22">Rank college basketball value spots, straight bets,</text>
+  <text x="106" y="250" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="22">and cross-game parlays in a static browser app.</text>
+  <g>
+    <rect x="805" y="58" width="405" height="255" rx="28" fill="#0d202c" fill-opacity="0.9" stroke="#94c6c4" stroke-opacity="0.2"/>
+    <text x="840" y="110" fill="#efc06a" font-family="Georgia, serif" font-size="30" font-weight="700">What it showcases</text>
+    <text x="840" y="160" fill="#eef3ec" font-family="Avenir Next, Segoe UI, sans-serif" font-size="21">Probability model</text>
+    <text x="840" y="200" fill="#eef3ec" font-family="Avenir Next, Segoe UI, sans-serif" font-size="21">Expected value scoring</text>
+    <text x="840" y="240" fill="#eef3ec" font-family="Avenir Next, Segoe UI, sans-serif" font-size="21">Parlay construction</text>
+    <text x="840" y="280" fill="#eef3ec" font-family="Avenir Next, Segoe UI, sans-serif" font-size="21">Offline board assistant</text>
+  </g>
+  <g>
+    <rect x="70" y="354" width="345" height="250" rx="24" fill="#07131c" fill-opacity="0.78" stroke="#94c6c4" stroke-opacity="0.2"/>
+    <text x="100" y="405" fill="#efc06a" font-family="Avenir Next, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="2">TOP STRAIGHT</text>
+    <text x="100" y="457" fill="#eef3ec" font-family="Georgia, serif" font-size="36" font-weight="700">Houston ML +115</text>
+    <text x="100" y="505" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">55% model hit rate</text>
+    <text x="100" y="540" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">$21.50 return on $10</text>
+  </g>
+  <g>
+    <rect x="465" y="354" width="345" height="250" rx="24" fill="#07131c" fill-opacity="0.78" stroke="#94c6c4" stroke-opacity="0.2"/>
+    <text x="495" y="405" fill="#efc06a" font-family="Avenir Next, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="2">BEST PARLAY</text>
+    <text x="495" y="457" fill="#eef3ec" font-family="Georgia, serif" font-size="36" font-weight="700">2-leg +360</text>
+    <text x="495" y="505" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">Cross-game combo</text>
+    <text x="495" y="540" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">$46.00 return on $10</text>
+  </g>
+  <g>
+    <rect x="860" y="354" width="350" height="250" rx="24" fill="#07131c" fill-opacity="0.78" stroke="#94c6c4" stroke-opacity="0.2"/>
+    <text x="890" y="405" fill="#efc06a" font-family="Avenir Next, Segoe UI, sans-serif" font-size="16" font-weight="700" letter-spacing="2">STATIC DEPLOY</text>
+    <text x="890" y="457" fill="#eef3ec" font-family="Georgia, serif" font-size="34" font-weight="700">GitHub Pages</text>
+    <text x="890" y="505" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">No secrets, no server</text>
+    <text x="890" y="540" fill="#a8b8b3" font-family="Avenir Next, Segoe UI, sans-serif" font-size="20">Sample or custom JSON</text>
+  </g>
+</svg>

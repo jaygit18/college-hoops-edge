@@ -1,0 +1,19 @@
+{
+  "name": "college-hoops-edge",
+  "version": "1.0.0",
+  "description": "A static college basketball bet and parlay picker portfolio demo.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4175",
+    "check": "node --check app.js"
+  },
+  "keywords": [
+    "college-basketball",
+    "sports-analytics",
+    "parlay",
+    "portfolio",
+    "github-pages"
+  ],
+  "author": "Jay Walter",
+  "license": "MIT"
+}
